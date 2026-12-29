@@ -1,5 +1,7 @@
 package workshop.account.entity;
 
+import workshop.account.exception.InsufficientBalanceException;
+
 public class Account {
     private static final int INITIAL_BALANCE = 0;
 
@@ -7,46 +9,51 @@ public class Account {
     private String acctID;
     private int balance = INITIAL_BALANCE;
 
-    public Account(){
-        System.out.println(this.getClass().getName() + " constructor called");
+    public Account() {
     }
 
-    public Account(String custID, String acctID, int balance){
-        System.out.println(this.getClass().getName() + " constructor called");
+    public Account(String custID, String acctID, int balance) {
         this.custID = custID;
         this.acctID = acctID;
         this.balance = balance;
     }
 
     //getter
-    public String getCustID(){
+    public String getCustID() {
         return custID;
     }
-    public String getAcctID(){
+
+    public String getAcctID() {
         return acctID;
     }
+
     public int getBalance() {
-        return  balance;
+        return balance;
     }
 
     //setter
-    public void setCustID(String custID){
+    public void setCustID(String custID) {
         this.custID = custID;
     }
-    public void setAcctID(String acctID){
+
+    public void setAcctID(String acctID) {
         this.acctID = acctID;
     }
 
     //deposit and withdrawal
-    public void deposit(int amount){
+    public void deposit(int amount) {
         balance += amount;
     }
-    public void withdraw(int amount){
+
+    public void withdraw(int amount) throws InsufficientBalanceException {
+        if(balance < amount){
+            throw new InsufficientBalanceException("Not enough balance. Current balance: ", balance);
+        }
         balance -= amount;
     }
 
     @Override
-    public String toString(){
+    public String toString() {
         return "Customer ID:" + custID + "\n" + "Account ID: " + acctID + "\n" + "Balance: " + balance;
     }
 }

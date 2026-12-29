@@ -1,22 +1,25 @@
 package workshop.account.control;
 
 import workshop.account.entity.Account;
+import workshop.account.exception.InsufficientBalanceException;
 
 public class AccountTest {
-    public static void main(String[] args){
-        Account account1 = new Account();
-        //using setter
-        account1.setCustID("A1100");
-        account1.setAcctID("221-22-3477");
-        account1.deposit(10000);
+    public static void main(String[] args) {
+        Account account = new Account("A1100", "221-22-3477", 100000);
+        try {
+            System.out.println(account);
 
-        System.out.println("Customer ID: " + account1.getCustID());
-        System.out.println("Account ID: " + account1.getAcctID());
-        System.out.println("Current Balance: " + account1.getBalance());
+            account.deposit(10000);
+            System.out.println("Balance: " + account.getBalance());
 
-        //using parameterized constructor
-        Account account2 = new Account("A2100", "221-22-4577", 10000);
-        //using overridden tostring() method
-        System.out.println(account2);
+            account.withdraw(20000);
+            System.out.println("Balance: " + account.getBalance());
+
+            //should throw InsufficientBalanceException
+            account.withdraw(200000);
+            System.out.println("Balance: " + account.getBalance());
+        } catch (InsufficientBalanceException e) {
+            System.err.println(e.getMessage() + e.getCurrentBalance());
+        }
     }
 }
