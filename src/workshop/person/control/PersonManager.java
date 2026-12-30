@@ -1,6 +1,5 @@
 package workshop.person.control;
 
-import chapter3.oop.Person;
 import workshop.person.entity.PersonEntity;
 
 public class PersonManager {
