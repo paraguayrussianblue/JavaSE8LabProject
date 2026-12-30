@@ -24,7 +24,7 @@ public class ManageBook {
     public static void  main(String[] args) {
         ManageBook manageBook = new ManageBook();
         Magazine pub1 = new Magazine();
-        
+
         //Publication 부모 타입 배열을 선언 및 생성  Heterogeneous Collection
         Publication[] pubs = new Publication[5];
         pubs[0] = new Magazine("마이크로소프트","2007-10-01",328,9900,"매월");
